@@ -994,14 +994,34 @@ services:
             - "9000:4000"
         depends_on:
             - currency-dgs
+            - ad-dgs
+    ad-dgs:
+        container_name: ad-dgs
+        build:
+            context: ./
+            dockerfile: src/dgs.Dockerfile
+            args:
+                SERVICE_NAME: ad-dgs
+                SERVICE_PORT: 4003
+        restart: unless-stopped
+        ports:
+            - "4003:4003"
+        environment:
+            - AD_ADDR=ad:${AD_PORT}
+            - AD_DGS_PORT=4003
+        depends_on:
+            - ad
     currency-dgs:
         container_name: currency-dgs
         build:
             context: ./
-            dockerfile: src/currency-dgs/Dockerfile
+            dockerfile: src/dgs.Dockerfile
+            args:
+                SERVICE_NAME: currency-dgs
+                SERVICE_PORT: 4002
         restart: unless-stopped
         ports:
-            - "4002:4002" 
+            - "4002:4002"
         environment:
             - CURRENCY_ADDR=currency:${CURRENCY_PORT}
             - CURRENCY_DGS_PORT=4002

@@ -6,6 +6,7 @@ const gateway = new ApolloGateway({
     supergraphSdl: new IntrospectAndCompose({
         subgraphs: [
             { name: 'currency', url: 'http://currency-dgs:4002/graphql' },
+            { name: 'ad', url: 'http://ad-dgs:4003/graphql' },
         ],
     }),
 });
