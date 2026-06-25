@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import type { NextApiHandler } from 'next';
-import CartGateway from '../../gateways/rpc/Cart.gateway';
+import CartGateway from '../../gateways/graphql/Cart.gateway';
 import { AddItemRequest, Empty } from '../../protos/demo';
 import ProductCatalogService from '../../services/ProductCatalog.service';
 import { IProductCart, IProductCartItem } from '../../types/Cart';
