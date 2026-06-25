@@ -5,8 +5,9 @@ export const resolvers = {
         ads: (
             _: unknown,
             args: { contextKeys: string[] }
-        ) =>
-            new Promise((resolve, reject) => {
+        ) => {
+            console.log(`[ad-dgs] → ads called with contextKeys: ${args.contextKeys}`);
+            return new Promise((resolve, reject) => {
                 adClient.GetAds(
                     { context_keys: args.contextKeys },
                     (err: grpc.ServiceError | null, response: { ads: { redirect_url: string; text: string }[] }) => {
@@ -22,6 +23,7 @@ export const resolvers = {
                         );
                     }
                 );
-            }),
+            });
+        },
     },
 };
