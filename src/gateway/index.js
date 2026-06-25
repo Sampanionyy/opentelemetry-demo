@@ -7,6 +7,7 @@ const gateway = new ApolloGateway({
         subgraphs: [
             { name: 'currency', url: 'http://currency-dgs:4002/graphql' },
             { name: 'ad', url: 'http://ad-dgs:4003/graphql' },
+            { name: 'recommendation', url: 'http://recommendation-dgs:4004/graphql' },
         ],
     }),
 });

@@ -995,6 +995,7 @@ services:
         depends_on:
             - currency-dgs
             - ad-dgs
+            - recommendation-dgs
     ad-dgs:
         container_name: ad-dgs
         build:
@@ -1011,6 +1012,22 @@ services:
             - AD_DGS_PORT=4003
         depends_on:
             - ad
+    recommendation-dgs:
+        container_name: recommendation-dgs
+        build:
+            context: ./
+            dockerfile: src/dgs.Dockerfile
+            args:
+                SERVICE_NAME: recommendation-dgs
+                SERVICE_PORT: 4004
+        restart: unless-stopped
+        ports:
+            - "4004:4004"
+        environment:
+            - RECOMMENDATION_ADDR=recommendation:${RECOMMENDATION_PORT}
+            - RECOMMENDATION_DGS_PORT=4004
+        depends_on:
+            - recommendation
     currency-dgs:
         container_name: currency-dgs
         build:

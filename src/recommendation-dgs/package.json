@@ -1,0 +1,22 @@
+{
+    "name": "recommendation-dgs",
+    "version": "1.0.0",
+    "scripts": {
+        "start": "ts-node index.ts",
+        "build": "tsc",
+        "start:prod": "node dist/index.js"
+    },
+    "dependencies": {
+        "@apollo/subgraph": "^2.5.0",
+        "graphql": "^16.8.0",
+        "graphql-yoga": "^5.0.0",
+        "graphql-tag": "^2.12.6",
+        "@grpc/grpc-js": "^1.9.0",
+        "@grpc/proto-loader": "^0.7.10"
+    },
+    "devDependencies": {
+        "typescript": "^5.0.0",
+        "ts-node": "^10.9.0",
+        "@types/node": "^20.0.0"
+    }
+}
