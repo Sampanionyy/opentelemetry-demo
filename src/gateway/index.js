@@ -8,6 +8,7 @@ const gateway = new ApolloGateway({
             { name: 'currency', url: 'http://currency-dgs:4002/graphql' },
             { name: 'ad', url: 'http://ad-dgs:4003/graphql' },
             { name: 'recommendation', url: 'http://recommendation-dgs:4004/graphql' },
+            { name: 'cart', url: 'http://cart-dgs:4005/graphql' },
         ],
     }),
 });

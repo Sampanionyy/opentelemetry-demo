@@ -996,6 +996,7 @@ services:
             - currency-dgs
             - ad-dgs
             - recommendation-dgs
+            - cart-dgs
     ad-dgs:
         container_name: ad-dgs
         build:
@@ -1028,6 +1029,22 @@ services:
             - RECOMMENDATION_DGS_PORT=4004
         depends_on:
             - recommendation
+    cart-dgs:
+        container_name: cart-dgs
+        build:
+            context: ./
+            dockerfile: src/dgs.Dockerfile
+            args:
+                SERVICE_NAME: cart-dgs
+                SERVICE_PORT: 4005
+        restart: unless-stopped
+        ports:
+            - "4005:4005"
+        environment:
+            - CART_ADDR=cart:${CART_PORT}
+            - CART_DGS_PORT=4005
+        depends_on:
+            - cart
     currency-dgs:
         container_name: currency-dgs
         build:
