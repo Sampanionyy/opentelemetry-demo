@@ -997,6 +997,7 @@ services:
             - ad-dgs
             - recommendation-dgs
             - cart-dgs
+            - product-catalog-dgs
     ad-dgs:
         container_name: ad-dgs
         build:
@@ -1045,6 +1046,22 @@ services:
             - CART_DGS_PORT=4005
         depends_on:
             - cart
+    product-catalog-dgs:
+        container_name: product-catalog-dgs
+        build:
+            context: ./
+            dockerfile: src/dgs.Dockerfile
+            args:
+                SERVICE_NAME: product-catalog-dgs
+                SERVICE_PORT: 4006
+        restart: unless-stopped
+        ports:
+            - "4006:4006"
+        environment:
+            - PRODUCT_CATALOG_ADDR=product-catalog:${PRODUCT_CATALOG_PORT}
+            - PRODUCT_CATALOG_DGS_PORT=4006
+        depends_on:
+            - product-catalog
     currency-dgs:
         container_name: currency-dgs
         build:
