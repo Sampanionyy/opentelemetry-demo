@@ -1,0 +1,7 @@
+query ConvertCurrency($fromCode: String!, $toCode: String!, $units: String!, $nanos: Int!) {
+  convertCurrency(fromCode: $fromCode, toCode: $toCode, units: $units, nanos: $nanos) {
+    currencyCode
+    units
+    nanos
+  }
+}

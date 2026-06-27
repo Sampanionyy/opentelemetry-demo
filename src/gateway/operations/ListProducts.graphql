@@ -1,0 +1,14 @@
+query ListProducts {
+  listProducts {
+    id
+    name
+    description
+    picture
+    priceUsd {
+      currencyCode
+      units
+      nanos
+    }
+    categories
+  }
+}

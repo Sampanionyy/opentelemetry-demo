@@ -1,0 +1,3 @@
+mutation AddItemToCart($userId: String!, $productId: String!, $quantity: Int!) {
+  addItemToCart(userId: $userId, productId: $productId, quantity: $quantity)
+}

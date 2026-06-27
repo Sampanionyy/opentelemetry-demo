@@ -1,0 +1,3 @@
+query GetRecommendations($userId: String!, $productIds: [String!]!) {
+  recommendations(userId: $userId, productIds: $productIds)
+}

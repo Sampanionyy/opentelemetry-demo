@@ -1,0 +1,6 @@
+query GetAds($contextKeys: [String!]!) {
+  ads(contextKeys: $contextKeys) {
+    redirectUrl
+    text
+  }
+}
